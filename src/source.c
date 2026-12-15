@@ -2409,9 +2409,11 @@ static void source_run_script (char *command, char *mountpoint)
             }
             exit (0);
         case -1:    // ok, in parent context, no lock clash.
-            char msg[128] = "unknown";
-            ic_strerror_r (errno, msg, sizeof msg);
-            ERROR1 ("Unable to fork %s", msg);
+            {
+                char msg[128] = "unknown";
+                ic_strerror_r (errno, msg, sizeof msg);
+                ERROR1 ("Unable to fork %s", msg);
+            }
             break;
         default: /* parent */
             do

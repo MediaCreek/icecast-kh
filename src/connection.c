@@ -167,6 +167,13 @@ volatile sig_atomic_t connection_running = 0;
 // BEGIN DH CODE
 #ifdef HAVE_OPENSSL
 #include <openssl/dh.h>
+#include <openssl/err.h>
+
+/* ERR_SYSTEM_ERROR() is OpenSSL 3.0+; on 1.1.x system errors use ERR_LIB_SYS
+ * with errno as the reason code. */
+#ifndef ERR_SYSTEM_ERROR
+#define ERR_SYSTEM_ERROR(e) (ERR_GET_LIB(e) == ERR_LIB_SYS)
+#endif
 
 #if !defined(SSL_CTX_set_dh_auto)
 static DH *get_dh2048()
